@@ -1,0 +1,46 @@
+{% extends 'guesthouse/base.html' %}
+{% load static %}
+
+{% block title %}Gallery - Kingsukh Guest House{% endblock %}
+
+{% block content %}
+<!-- Gallery Hero -->
+<section class="gallery-hero py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h1 class="section-title" data-aos="fade-up">Our Gallery</h1>
+                <p class="section-subtitle" data-aos="fade-up" data-aos-delay="200">Explore the beauty of Kingsukh Guest House through our lens</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Gallery Grid -->
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            {% for image_name, title, description in gallery_images %}
+            <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" {% if forloop.counter0 == 0 %}data-aos-delay="0"{% elif forloop.counter0 == 1 %}data-aos-delay="100"{% elif forloop.counter0 == 2 %}data-aos-delay="200"{% else %}data-aos-delay="300"{% endif %}>
+                <div class="gallery-item">
+                    <img src="{% static 'guesthouse/images/'|add:image_name %}" alt="{{ title }}" class="img-fluid gallery-img">
+                    <div class="gallery-overlay">
+                        <div class="gallery-info">
+                            <h5>{{ title }}</h5>
+                            <p>{{ description }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Lightbox Modal -->
+<div id="lightboxModal" class="lightbox-modal">
+    <span class="lightbox-close">&times;</span>
+    <img class="lightbox-content" id="lightboxImg">
+    <div id="lightboxCaption"></div>
+</div>
+{% endblock %}

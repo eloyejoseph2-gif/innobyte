@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - Kingsukh Guest House</title>
+    <meta name="description" content="Explore our photo gallery showcasing the beauty of Kingsukh Guest House, our rooms, surroundings, and guest experiences.">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Loading Animation -->
+    <div id="loading">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-home"></i> Kingsukh Guest House
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="rooms.html">Rooms</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="gallery.html">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item">
+                        <a class="btn btn-gold ms-3" href="https://wa.me/919876543210?text=Hello%20I%20would%20like%20to%20book%20a%20room%20at%20Kingsukh%20Guest%20House">
+                            <i class="fab fa-whatsapp"></i> Book Now
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 data-aos="fade-up">Our Gallery</h1>
+            <p data-aos="fade-up" data-aos-delay="100">Take a visual journey through Kingsukh Guest House and its surroundings</p>
+        </div>
+    </section>
+
+    <!-- Gallery Filters -->
+    <section class="gallery-filters py-4">
+        <div class="container">
+            <div class="filter-buttons text-center" data-aos="fade-up">
+                <button class="btn btn-outline-primary gallery-filter active" data-filter="all">All Photos</button>
+                <button class="btn btn-outline-primary gallery-filter" data-filter="rooms">Rooms</button>
+                <button class="btn btn-outline-primary gallery-filter" data-filter="nature">Nature</button>
+                <button class="btn btn-outline-primary gallery-filter" data-filter="food">Food</button>
+                <button class="btn btn-outline-primary gallery-filter" data-filter="activities">Activities</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Grid -->
+    <section class="gallery-grid py-5">
+        <div class="container">
+            <div class="row" id="galleryContainer">
+                <!-- Room Images -->
+                <div class="col-lg-4 col-md-6 mb-4 gallery-item" data-category="rooms">
+                    <div class="gallery-image" data-aos="fade-up">
+                        <img src="images/room1.jpg" alt="Deluxe Room Interior">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <h5>Deluxe Room</h5>
+                                <p>Comfortable and spacious accommodation</p>
+                            </div>
+                            <button class="btn btn-light gallery-btn" onclick="openLightbox('images/room1.jpg', 'Deluxe Room Interior')">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 mb-4 gallery-item" data-category="rooms">
+                    <div class="gallery-image" data-aos="fade-up" data-aos-delay="100">
+                        <img src="images/room1.jpg" alt="Standard Room">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <h5>Standard Room</h5>
+                                <p>Clean and cozy guest room</p>
+                            </div>
+                            <button class="btn btn-light gallery-btn" onclick="openLightbox('images/room1.jpg', 'Standard Room')">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nature Images -->
+                <div class="col-lg-4 col-md-6 mb-4 gallery-item" data-category="nature">
+                    <div class="gallery-image" data-aos="fade-up" data-aos-delay="200">
+                        <img src="images/header.jpg" alt="Scenic Mountain View">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <h5>Mountain Views</h5>
+                                <p>Breathtaking landscapes surrounding our guest house</p>
+                            </div>
+                            <button class="btn btn-light gallery-btn" onclick="openLightbox('images/header.jpg', 'Scenic Mountain View')">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 mb-4 gallery-item" data-category="nature">
+                    <div class="gallery-image" data-aos="fade-up">
+                        <img src="images/flower.jpg" alt="Beautiful Garden">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <h5>Garden Area</h5>
+                                <p>Lush greenery and colorful flowers</p>
+                            </div>
+                            <button class="btn btn-light gallery-btn" onclick="openLightbox('images/flower.jpg', 'Beautiful Garden')">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 mb-4 gallery-item" data-category="nature">
+                    <div class="gallery-image" data-aos="fade-up" data-aos-delay="100">
+                        <img src="images/out.jpg" alt="Outdoor Seating">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <h5>Outdoor Space</h5>
+                                <p>Relaxing outdoor seating area</p>
+                            </div>
+                            <button class="btn btn-light gallery-btn" onclick="openLightbox('images/out.jpg', 'Outdoor Seating')">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Food Images -->
+                <div class="col-lg-4 col-md-6 mb-4 gallery-item" data-category="food">
+                    <div class="gallery-image" data-aos="fade-up" data-aos-delay="200">
+                        <img src="images/service.jpg" alt="Traditional Breakfast">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <h5>Home Cooked Food</h5>
+                                <p>Authentic local cuisine prepared with love</p>
+                            </div>
+                            <button class="btn btn-light gallery-btn" onclick="openLightbox('images/service.jpg', 'Traditional Breakfast')">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Activity Images -->
+                <div class="col-lg-4 col-md-6 mb-4 gallery-item" data-category="activities">
+                    <div class="gallery-image" data-aos="fade-up">
+                        <img src="images/ayodhya.webp" alt="Nearby Temple">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <h5>Ayodhya Temple</h5>
+                                <p>Sacred site near our guest house</p>
+                            </div>
+                            <button class="btn btn-light gallery-btn" onclick="openLightbox('images/ayodhya.webp', 'Nearby Temple')">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 mb-4 gallery-item" data-category="activities">
+                    <div class="gallery-image" data-aos="fade-up" data-aos-delay="100">
+                        <img src="images/baranti.webp" alt="Baranti Lake">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <h5>Baranti Lake</h5>
+                                <p>Picturesque lake for boating and relaxation</p>
+                            </div>
+                            <button class="btn btn-light gallery-btn" onclick="openLightbox('images/baranti.webp', 'Baranti Lake')">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 mb-4 gallery-item" data-category="activities">
+                    <div class="gallery-image" data-aos="fade-up" data-aos-delay="200">
+                        <img src="images/mithonDam.webp" alt="Mithon Dam">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <h5>Mithon Dam</h5>
+                                <p>Engineering marvel and scenic spot</p>
+                            </div>
+                            <button class="btn btn-light gallery-btn" onclick="openLightbox('images/mithonDam.webp', 'Mithon Dam')">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 mb-4 gallery-item" data-category="activities">
+                    <div class="gallery-image" data-aos="fade-up">
+                        <img src="images/palash.webp" alt="Palash Forest">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <h5>Palash Forest</h5>
+                                <p>Vibrant forest with seasonal flowers</p>
+                            </div>
+                            <button class="btn btn-light gallery-btn" onclick="openLightbox('images/palash.webp', 'Palash Forest')">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reception -->
+                <div class="col-lg-4 col-md-6 mb-4 gallery-item" data-category="rooms">
+                    <div class="gallery-image" data-aos="fade-up" data-aos-delay="100">
+                        <img src="images/recep.jpg" alt="Reception Area">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <h5>Reception</h5>
+                                <p>Welcome area with traditional decor</p>
+                            </div>
+                            <button class="btn btn-light gallery-btn" onclick="openLightbox('images/recep.jpg', 'Reception Area')">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Images -->
+                <div class="col-lg-4 col-md-6 mb-4 gallery-item" data-category="nature">
+                    <div class="gallery-image" data-aos="fade-up" data-aos-delay="200">
+                        <img src="images/large.jpg" alt="Large View">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <h5>Panoramic View</h5>
+                                <p>Wide-angle view of the surroundings</p>
+                            </div>
+                            <button class="btn btn-light gallery-btn" onclick="openLightbox('images/large.jpg', 'Large View')">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 mb-4 gallery-item" data-category="nature">
+                    <div class="gallery-image" data-aos="fade-up">
+                        <img src="images/small.jpg" alt="Small View">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <h5>Garden Corner</h5>
+                                <p>Intimate garden space</p>
+                            </div>
+                            <button class="btn btn-light gallery-btn" onclick="openLightbox('images/small.jpg', 'Small View')">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="lightbox">
+        <div class="lightbox-content">
+            <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+            <img id="lightbox-image" src="" alt="">
+            <div class="lightbox-caption">
+                <h4 id="lightbox-title"></h4>
+            </div>
+        </div>
+    </div>
+
+    <!-- Call to Action -->
+    <section class="cta-section py-5">
+        <div class="container text-center" data-aos="fade-up">
+            <h2>Experience Kingsukh Yourself</h2>
+            <p>Book your stay today and create your own memories in this beautiful paradise</p>
+            <a href="https://wa.me/919876543210?text=Hello%20I%20would%20like%20to%20book%20a%20room%20at%20Kingsukh%20Guest%20House" class="btn btn-primary btn-lg me-3">
+                <i class="fab fa-whatsapp"></i> Book Your Stay
+            </a>
+            <a href="rooms.html" class="btn btn-outline-light btn-lg">
+                <i class="fas fa-images"></i> View More Photos
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h5>Kingsukh Guest House</h5>
+                    <p>Experience the warmth of home away from home in our beautiful guest house nestled in nature's embrace.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-3 mb-4">
+                    <h6>Quick Links</h6>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="rooms.html">Rooms</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-4 mb-4">
+                    <h6>Contact Info</h6>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> Kingsukh Village, Near Baranti Lake</li>
+                        <li><i class="fas fa-phone"></i> +91 98765 43210</li>
+                        <li><i class="fas fa-envelope"></i> info@kingsukh.com</li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-5 mb-4">
+                    <h6>Newsletter</h6>
+                    <p>Subscribe to get special offers and updates</p>
+                    <div class="newsletter">
+                        <input type="email" placeholder="Your email" class="form-control">
+                        <button class="btn btn-gold">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            <hr>
+            <div class="copyright text-center">
+                <p>&copy; 2024 Kingsukh Guest House. All rights reserved. | Designed with <i class="fas fa-heart text-danger"></i></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/919876543210?text=Hello%20I%20would%20like%20to%20book%20a%20room%20at%20Kingsukh%20Guest%20House" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/scripts.js"></script>
+    <script>
+        // Gallery filtering functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterButtons = document.querySelectorAll('.gallery-filter');
+            const galleryItems = document.querySelectorAll('.gallery-item');
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Remove active class from all buttons
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    // Add active class to clicked button
+                    button.classList.add('active');
+
+                    const filterValue = button.getAttribute('data-filter');
+
+                    galleryItems.forEach(item => {
+                        if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        });
+
+        // Lightbox functionality
+        function openLightbox(imageSrc, title) {
+            document.getElementById('lightbox-image').src = imageSrc;
+            document.getElementById('lightbox-title').textContent = title;
+            document.getElementById('lightbox').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close lightbox when clicking outside the image
+        document.getElementById('lightbox').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeLightbox();
+            }
+        });
+
+        // Close lightbox with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && document.getElementById('lightbox').style.display === 'flex') {
+                closeLightbox();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+{% extends 'guesthouse/base.html' %}
+{% load static %}
+
+{% block title %}About - Kingsukh Guest House{% endblock %}
+
+{% block content %}
+<!-- About Hero -->
+<section class="about-hero py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6" data-aos="fade-right">
+                <h1 class="section-title">About Kingsukh Guest House</h1>
+                <p class="lead">A place where comfort meets nature, and hospitality is an art.</p>
+            </div>
+            <div class="col-lg-6" data-aos="fade-left">
+                <img src="{% static 'guesthouse/images/header.jpg' %}" alt="Kingsukh Guest House" class="img-fluid rounded">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Owner Introduction -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6" data-aos="fade-right">
+                <img src="{% static 'guesthouse/images/room1.jpg' %}" alt="Owner" class="img-fluid rounded">
+            </div>
+            <div class="col-lg-6" data-aos="fade-left">
+                <h2>Meet Our Owner</h2>
+                <p>Welcome to Kingsukh Guest House! I'm [Owner's Name], the proud owner of this beautiful homestay. With years of experience in hospitality, I ensure that every guest feels like family.</p>
+                <p>Our mission is to provide a peaceful retreat where you can relax, rejuvenate, and create unforgettable memories.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Story -->
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center mb-5">
+                <h2 class="section-title" data-aos="fade-up">Our Story</h2>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center" data-aos="fade-up">
+                <p>Kingsukh Guest House was born from a passion for sharing the beauty of our region with travelers from around the world. Nestled in a serene location, our guesthouse offers a perfect blend of modern comfort and traditional hospitality.</p>
+                <p>Every detail, from the cozy rooms to the delicious home-cooked meals, is designed to make your stay memorable. We believe in sustainable tourism and strive to minimize our environmental impact while providing exceptional service.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Mission & Vision -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-6 mb-4" data-aos="fade-up">
+                <div class="mission-card">
+                    <h3>Our Mission</h3>
+                    <p>To provide exceptional hospitality that creates lasting memories for our guests while preserving the natural beauty of our surroundings.</p>
+                </div>
+            </div>
+            <div class="col-lg-6 mb-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="vision-card">
+                    <h3>Our Vision</h3>
+                    <p>To be the premier destination for travelers seeking authentic experiences, comfort, and connection with nature.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Facilities -->
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center mb-5">
+                <h2 class="section-title" data-aos="fade-up">Our Facilities</h2>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-4 mb-4" data-aos="fade-up">
+                <div class="facility-item">
+                    <i class="fas fa-bed facility-icon"></i>
+                    <h5>Comfortable Rooms</h5>
+                    <p>Spacious and well-furnished rooms with modern amenities.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="facility-item">
+                    <i class="fas fa-utensils facility-icon"></i>
+                    <h5>Dining Area</h5>
+                    <p>Enjoy delicious home-cooked meals in our cozy dining space.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="400">
+                <div class="facility-item">
+                    <i class="fas fa-tree facility-icon"></i>
+                    <h5>Garden</h5>
+                    <p>Relax in our beautiful garden surrounded by nature.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,185 @@
+{% extends 'guesthouse/base.html' %}
+{% load static %}
+
+{% block title %}Home - Kingsukh Guest House{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="hero-overlay">
+        <div class="container h-100">
+            <div class="row h-100 align-items-center">
+                <div class="col-12 text-center text-white" data-aos="fade-up">
+                    <h1 class="hero-title">Welcome to Kingsukh Guest House</h1>
+                    <p class="hero-subtitle">Experience Comfort & Peace</p>
+                    <div class="hero-buttons mt-4">
+                        <a href="{% url 'book' %}" class="btn btn-gold btn-lg me-3">Book Now</a>
+                        <a href="#rooms" class="btn btn-outline-light btn-lg">Explore Rooms</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="scroll-indicator">
+        <i class="fas fa-chevron-down"></i>
+    </div>
+</section>
+
+<!-- Featured Rooms -->
+<section id="rooms" class="py-5 bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center mb-5">
+                <h2 class="section-title" data-aos="fade-up">Featured Rooms</h2>
+                <p class="section-subtitle" data-aos="fade-up" data-aos-delay="200">Discover our most popular accommodations</p>
+            </div>
+        </div>
+        <div class="row">
+            {% for room in rooms %}
+            <div class="col-lg-4 mb-4" data-aos="fade-up" {% if forloop.counter0 == 0 %}data-aos-delay="0"{% elif forloop.counter0 == 1 %}data-aos-delay="200"{% else %}data-aos-delay="400"{% endif %}>
+                <div class="room-card">
+                    {% if room.image %}
+                        <img src="{{ room.image.url }}" alt="{{ room.name }}" class="card-img-top">
+                    {% else %}
+                        <img src="{% static 'guesthouse/images/room-placeholder.jpg' %}" alt="{{ room.name }}" class="card-img-top">
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title">{{ room.name }}</h5>
+                        <p class="card-text">{{ room.description|truncatechars:100 }}</p>
+                        <div class="room-details">
+                            <span class="price">₹{{ room.price_per_night }}/night</span>
+                            <a href="{% url 'book_room' room.id %}" class="btn btn-gold">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-4">
+            <a href="{% url 'rooms' %}" class="btn btn-outline-primary">View All Rooms</a>
+        </div>
+    </div>
+</section>
+
+<!-- Why Choose Us -->
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center mb-5">
+                <h2 class="section-title" data-aos="fade-up">Why Choose Kingsukh?</h2>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up">
+                <div class="feature-item text-center">
+                    <i class="fas fa-shield-alt feature-icon"></i>
+                    <h5>Safe & Secure</h5>
+                    <p>Your safety is our top priority with 24/7 security.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="feature-item text-center">
+                    <i class="fas fa-utensils feature-icon"></i>
+                    <h5>Home Cooked Food</h5>
+                    <p>Delicious, authentic meals prepared with love.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="400">
+                <div class="feature-item text-center">
+                    <i class="fas fa-wifi feature-icon"></i>
+                    <h5>Free WiFi</h5>
+                    <p>Stay connected with high-speed internet access.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="600">
+                <div class="feature-item text-center">
+                    <i class="fas fa-car feature-icon"></i>
+                    <h5>Free Parking</h5>
+                    <p>Convenient parking space for your vehicle.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Gallery Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center mb-5">
+                <h2 class="section-title" data-aos="fade-up">Gallery</h2>
+                <p class="section-subtitle" data-aos="fade-up" data-aos-delay="200">A glimpse of the beauty around Kingsukh Guest House</p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4 mb-4" data-aos="fade-up">
+                <div class="gallery-item">
+                    <img src="{% static 'guesthouse/images/ayodhya.webp' %}" alt="Ayodhya" class="img-fluid gallery-img">
+                    <div class="gallery-overlay">
+                        <div class="gallery-info">
+                            <h5>Ayodhya</h5>
+                            <p>Beautiful view of Ayodhya</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="gallery-item">
+                    <img src="{% static 'guesthouse/images/baranti.webp' %}" alt="Baranti Lake" class="img-fluid gallery-img">
+                    <div class="gallery-overlay">
+                        <div class="gallery-info">
+                            <h5>Baranti Lake</h5>
+                            <p>Serene lake in Baranti</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="400">
+                <div class="gallery-item">
+                    <img src="{% static 'guesthouse/images/mithonDam.webp' %}" alt="Mithon Dam" class="img-fluid gallery-img">
+                    <div class="gallery-overlay">
+                        <div class="gallery-info">
+                            <h5>Mithon Dam</h5>
+                            <p>Majestic Mithon Dam</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-4">
+            <a href="{% url 'gallery' %}" class="btn btn-outline-primary">View Full Gallery</a>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center mb-5">
+                <h2 class="section-title" data-aos="fade-up">What Our Guests Say</h2>
+            </div>
+        </div>
+        <div class="testimonial-slider" data-aos="fade-up">
+            <div class="testimonial-item">
+                <div class="testimonial-content">
+                    <p>"An amazing experience! The hospitality was outstanding and the rooms were very comfortable."</p>
+                    <h6>- John Doe</h6>
+                </div>
+            </div>
+            <div class="testimonial-item">
+                <div class="testimonial-content">
+                    <p>"Beautiful location and delicious food. Will definitely come back!"</p>
+                    <h6>- Jane Smith</h6>
+                </div>
+            </div>
+            <div class="testimonial-item">
+                <div class="testimonial-content">
+                    <p>"Kingsukh Guest House exceeded our expectations. Highly recommended!"</p>
+                    <h6>- Mike Johnson</h6>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

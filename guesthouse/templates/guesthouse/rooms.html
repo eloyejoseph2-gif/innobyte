@@ -1,0 +1,88 @@
+{% extends 'guesthouse/base.html' %}
+{% load static %}
+
+{% block title %}Rooms - Kingsukh Guest House{% endblock %}
+
+{% block content %}
+<!-- Rooms Hero -->
+<section class="rooms-hero py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h1 class="section-title" data-aos="fade-up">Our Rooms</h1>
+                <p class="section-subtitle" data-aos="fade-up" data-aos-delay="200">Choose from our comfortable and well-appointed accommodations</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Filters -->
+<section class="py-4 bg-light">
+    <div class="container">
+        <form method="get" class="row g-3 align-items-end">
+            <div class="col-md-4">
+                <label for="type" class="form-label">Room Type</label>
+                <select name="type" id="type" class="form-select">
+                    <option value="">All Types</option>
+                    <option value="standard" {% if room_type == 'standard' %}selected{% endif %}>Standard</option>
+                    <option value="deluxe" {% if room_type == 'deluxe' %}selected{% endif %}>Deluxe</option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label for="ac" class="form-label">AC Type</label>
+                <select name="ac" id="ac" class="form-select">
+                    <option value="">All</option>
+                    <option value="ac" {% if ac_type == 'ac' %}selected{% endif %}>AC</option>
+                    <option value="non_ac" {% if ac_type == 'non_ac' %}selected{% endif %}>Non-AC</option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <button type="submit" class="btn btn-gold w-100">Filter</button>
+            </div>
+        </form>
+    </div>
+</section>
+
+<!-- Rooms Grid -->
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            {% for room in rooms %}
+            <div class="col-lg-6 mb-4" data-aos="fade-up" {% if forloop.counter0 == 0 %}data-aos-delay="0"{% elif forloop.counter0 == 1 %}data-aos-delay="200"{% else %}data-aos-delay="400"{% endif %}>
+                <div class="room-detail-card">
+                    <div class="row">
+                        <div class="col-md-6">
+                            {% if room.image %}
+                                <img src="{{ room.image.url }}" alt="{{ room.name }}" class="img-fluid rounded">
+                            {% else %}
+                        <img src="{% static 'guesthouse/images/header.jpg' %}" alt="{{ room.name }}" class="img-fluid rounded">
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6">
+                            <div class="room-info">
+                                <h4>{{ room.name }}</h4>
+                                <p class="room-type">{{ room.get_room_type_display }} - {{ room.get_ac_type_display }}</p>
+                                <p class="room-description">{{ room.description }}</p>
+                                <div class="amenities">
+                                    <h6>Amenities:</h6>
+                                    <p>{{ room.amenities }}</p>
+                                </div>
+                                <div class="room-footer">
+                                    <span class="price">₹{{ room.price_per_night }}/night</span>
+                                    <a href="{% url 'book_room' room.id %}" class="btn btn-gold">Book Now</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% if not rooms %}
+        <div class="text-center">
+            <p>No rooms available matching your criteria.</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

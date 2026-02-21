@@ -1,0 +1,3 @@
+- [x] Edit guesthouse/static/guesthouse/css/styles.css to add padding-top: 80px; to the body selector to prevent navbar overlap on pages like About, Services, Rooms, Gallery, and Contact.
+- [x] Run Django server and test pages to confirm no overlap.
+- [x] Adjust padding if necessary for better alignment.
