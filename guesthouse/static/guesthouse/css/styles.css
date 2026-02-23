@@ -530,6 +530,11 @@ body {
     color: var(--white);
 }
 
+.rooms-hero .section-title {
+    color: #FFFFFF;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
 /* Gallery Page Styles */
 .gallery-hero {
     background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
@@ -540,6 +545,11 @@ body {
 .contact-hero {
     background: url('../images/recep.jpg') center/cover no-repeat;
     color: var(--white);
+}
+
+.contact-hero .section-title {
+    color: #FFFFFF;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
 }
 /* ===== FIX NAVBAR OVERLAP SITE-WIDE ===== */
 
